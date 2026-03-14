@@ -1,0 +1,102 @@
+<div class="container py-4">
+    <section>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3">
+            <div>
+                <h1 class="mb-1">Character List</h1>
+                <p class="text-muted mb-0">Explora personajes de Rick and Morty</p>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="row g-2 align-items-end">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label">Buscar por nombre</label>
+                        <input
+                            class="form-control"
+                            [(ngModel)]="searchName"
+                            placeholder="Ej: Rick, Morty..."
+                        />
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label">Estado</label>
+                        <select class="form-select" [(ngModel)]="statusFilter">
+                            <option value="">Todos</option>
+                            <option value="alive">Alive</option>
+                            <option value="dead">Dead</option>
+                            <option value="unknown">Unknown</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <button class="btn btn-primary w-100" type="button" (click)="onSearch()">
+                            Buscar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p *ngIf="isLoading" class="text-muted">Cargando...</p>
+        <p *ngIf="!isLoading && errorMessage" class="text-danger">{{ errorMessage }}</p>
+
+        <ng-container *ngIf="!isLoading && charactersData">
+            <div class="row g-3">
+                <div
+                    *ngFor="let character of charactersData.results; trackBy: trackByChar"
+                    class="col-12 col-md-6 col-lg-4"
+                >
+                    <article class="card h-100 shadow-sm">
+                        <img
+                            class="card-img-top"
+                            [src]="character.image"
+                            [alt]="character.name"
+                            loading="lazy"
+                        />
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <h3 class="h5 card-title mb-1" [title]="character.name">{{ character.name }}</h3>
+                                <span
+                                    class="badge"
+                                    [ngClass]="{
+                                        'bg-success': character.status === 'Alive',
+                                        'bg-danger': character.status === 'Dead',
+                                        'bg-secondary': character.status === 'unknown'
+                                    }"
+                                >
+                                    {{ character.status }}
+                                </span>
+                            </div>
+
+                            <div class="mb-2">
+                                <span class="badge text-bg-light me-1">{{ character.species }}</span>
+                                <span class="badge text-bg-light me-1">{{ character.gender }}</span>
+                                <span class="badge text-bg-light">Eps: {{ character.episode.length }}</span>
+                            </div>
+
+                            <dl class="mb-0">
+                                <div class="d-flex justify-content-between">
+                                    <dt class="text-muted">Origin</dt>
+                                    <dd class="mb-0">{{ character.origin.name }}</dd>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <dt class="text-muted">Location</dt>
+                                    <dd class="mb-0">{{ character.location.name }}</dd>
+                                </div>
+                            </dl>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a
+                                class="btn btn-outline-primary btn-sm w-100"
+                                [href]="character.url || '#'"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                Abrir en API
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </ng-container>
+    </section>
+</div>
